@@ -5,37 +5,44 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>قاتل الغمزة</title>
 <style>
-:root{--bg:#101827;--panel:#1b2940;--blue:#3182ce;--text:#f7fafc;--muted:#b8c5d8;--pink:#f4a7c5}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at top,#263b5b,#101827 65%);color:var(--text);min-height:100vh;padding:18px}
+:root{--bg:#101827;--panel:#1b2940;--blue:#3182ce;--text:#f7fafc;--muted:#b8c5d8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#263b5b,#101827 65%);color:var(--text);min-height:100vh;padding:18px}
 main{max-width:620px;margin:auto}.top{text-align:center;padding:12px 0 18px}.top .logo{font-size:58px}.top h1{margin:4px 0;font-size:30px}.top p{color:var(--muted);margin:4px}
-.panel{background:rgba(27,41,64,.96);border:1px solid #354765;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0003}
+.panel{background:rgba(27,41,64,.96);border:1px solid #354765;border-radius:22px;padding:18px;margin:14px 0}
 h2{margin:0 0 12px;font-size:22px}label{display:block;margin:12px 0 6px;color:#dce7f5}
 input{width:100%;padding:13px;border-radius:12px;border:1px solid #536783;background:#101b2c;color:white;font-size:17px}
 button{border:0;border-radius:13px;padding:13px 17px;font-size:16px;font-weight:700;background:var(--blue);color:white;cursor:pointer}
-button.secondary{background:#40536f}button.green{background:#16865b}button.red{background:#b83b55}button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#40536f}button.green{background:#16865b}button.red{background:#b83b55}button:disabled{opacity:.45}
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
 .counter{display:flex;align-items:center;gap:16px;justify-content:center;margin:10px}.counter button{width:52px;font-size:23px;padding:8px}.counter strong{font-size:26px;min-width:28px;text-align:center}
-.rolegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rolegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .role{background:#122036;border:1px solid #40536f;border-radius:16px;padding:12px;text-align:center}
-.role .emoji{font-size:36px}.role b{display:block;margin:4px}.role small{color:var(--muted);line-height:1.5}.role .delete-role{margin-top:10px;padding:7px 12px;font-size:13px;background:#9f3348;width:100%}.role-counter{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:12px}.role-counter button{width:42px;padding:7px;font-size:22px}.role-counter strong{font-size:22px;min-width:24px}.add-role-box{margin-top:14px;padding:14px;background:#122036;border:1px dashed #536783;border-radius:16px}.add-role-box input{margin:5px 0 9px}.add-role-box button{width:100%}
+.role .emoji{font-size:36px}.role b{display:block;margin:4px}.role small{color:var(--muted);line-height:1.5}
+.role-counter{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:12px}.role-counter button{width:42px;padding:7px;font-size:22px}.role-counter strong{font-size:22px;min-width:24px}
 .players{display:grid;gap:8px}.playerrow{display:flex;gap:8px;align-items:center}.playerrow input{flex:1}
-.card{background:linear-gradient(145deg,#24558c,#17365d);border:2px solid #7bb6f3;border-radius:22px;padding:28px 16px;text-align:center;min-height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
+.card{background:linear-gradient(145deg,#24558c,#17365d);border:2px solid #7bb6f3;border-radius:22px;padding:28px 16px;text-align:center;min-height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none}
 .card .big{font-size:70px}.card h2{font-size:28px;margin:6px}.hint{color:#d7e6f8;font-size:14px}
 .hidden{display:none!important}.muted{color:var(--muted);line-height:1.6}.center{text-align:center}.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#334b6c;color:#dbeafe;font-size:13px}
 .notice{background:#243c58;border-radius:14px;padding:12px;line-height:1.6;margin:12px 0}
-ul{padding-right:22px;line-height:1.8}
-footer{text-align:center;color:#8293aa;font-size:12px;padding:20px}
+ul{padding-right:22px;line-height:1.8}footer{text-align:center;color:#8293aa;font-size:12px;padding:20px}
+.top-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.top-actions a{padding:11px 14px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none}
 </style>
 </head>
 <body>
 <main>
-<header class="top"><div class="logo">😉</div><h1>قاتل الغمزة</h1><p>مين رح يكتشف القاتل؟</p></header>
-
+<header class="top"><div class="logo">😉</div><h1>قاتل الغمزة</h1><p>مين رح يكتشف القاتل؟</p>
+<div class="top-actions">
+<a href="https://wa.me/972529081663" style="background:#25D366;color:white;">💬 تواصل معي</a>
+<a href="https://wa.me/972529081663?text=بدي اتبرع للعبة قاتل الغمزة" style="background:#ffcc00;color:black;">💰 تبرع لي</a>
+</div>
+<p>👥 عدد اللاعبين: <b id="playerCount">...</b></p>
+</header>
 <section id="setup" class="panel">
 <h2>👥 تجهيز اللاعبين</h2>
 <label>عدد اللاعبين</label>
 <div class="counter"><button class="secondary" onclick="changeCount(-1)">−</button><strong id="count">5</strong><button class="secondary" onclick="changeCount(1)">+</button></div>
-<h3 style="margin:16px 0 8px">✍️ أسماء اللاعبين</h3>
+<h3>✍️ أسماء اللاعبين</h3>
 <div id="names" class="players"></div>
 <div class="notice">أدخلوا أسماء اللاعبين، وبعدها وزّعوا الأدوار بسرّية. مرّروا الهاتف لكل لاعب لوحده.</div>
 <h2>🎭 الأصناف</h2>
@@ -43,19 +50,15 @@ footer{text-align:center;color:#8293aa;font-size:12px;padding:20px}
 <div class="row" style="margin-top:16px"><button class="green" onclick="startDeal()">ابدأ توزيع الأدوار</button></div>
 <p class="muted">ملاحظة: عدد القتلة يتحدد تلقائياً حسب عدد اللاعبين.</p>
 </section>
-
 <section id="deal" class="panel hidden">
 <div class="row"><span class="pill" id="dealProgress">اللاعب 1</span><span class="pill">توزيع سري</span></div>
 <h2 id="dealName" class="center" style="margin-top:14px"></h2>
 <p class="muted center">تأكد أن لا أحد ينظر إلى الشاشة غير اللاعب المكتوب اسمه.</p>
-<div id="secretCard" class="card" role="button" aria-label="اسحب للأعلى لكشف الدور">
-<div class="big">🃏</div><h2>بطاقتك السرية</h2><div class="hint">اسحب للأعلى لكشف دورك</div>
-</div>
+<div id="secretCard" class="card"><div class="big">🃏</div><h2>بطاقتك السرية</h2><div class="hint">اسحب للأعلى لكشف دورك</div></div>
 <p class="center muted" id="swipeHint">اسحب البطاقة للأعلى، أو اضغط عليها.</p>
 <div id="roleDescription" class="notice hidden"></div>
 <button id="nextDeal" class="green hidden" style="width:100%" onclick="nextPlayer()">إخفاء البطاقة واللاعب التالي</button>
 </section>
-
 <section id="game" class="panel hidden">
 <h2>🎮 بدأت اللعبة!</h2>
 <div class="notice"><b>طريقة اللعب:</b><br>القاتل يغمز للاعبين من دون أن يراه أحد. من تصله الغمزة ينتظر ثانيتين ثم يعقد ذراعيه ويعلن أنه خرج.</div>
@@ -65,12 +68,10 @@ footer{text-align:center;color:#8293aa;font-size:12px;padding:20px}
 <li>🙂 <b>المدني:</b> يراقب ويحاول معرفة القاتل. يحتاج اتفاق مدنيين اثنين لاتهام لاعب.</li>
 <li>🕵️ <b>المحقق:</b> يستطيع توجيه اتهام وحده.</li>
 <li>👮 <b>الشرطي:</b> إذا وصلته غمزة القاتل، يُكشف القاتل ويخرج فوراً.</li>
-<li>👨‍⚕️ <b>الطبيب:</b> يختار لاعباً واحداً لإنقاذه مرة واحدة خلال اللعبة. أعلنوا اختيار الطبيب أمام الجميع.</li>
+<li>👨‍⚕️ <b>الطبيب:</b> يختار لاعباً واحداً لإنقاذه مرة واحدة خلال اللعبة.</li>
 </ul>
-<div class="notice">اتفقوا على طريقة إعلان الاتهام والتصويت بينكم. هذه اللعبة تُلعب وجهاً لوجه؛ الهاتف يُستخدم فقط لتوزيع الأدوار.</div>
 <button class="red" onclick="showEnd()">إنهاء الجولة وإظهار القاتل</button>
 </section>
-
 <section id="end" class="panel hidden center">
 <div style="font-size:55px">🏁</div><h2>انتهت الجولة!</h2>
 <div id="killerResult" class="notice"></div>
@@ -79,75 +80,13 @@ footer{text-align:center;color:#8293aa;font-size:12px;padding:20px}
 <footer>لعبة جماعية للمرح — العبوا بروح رياضية ❤️</footer>
 </main>
 <script>
-const roles={
-"القاتل":{emoji:"🔪",desc:"أنت القاتل. غمّز للاعبين بسرّية من دون أن يراك أحد."},
-"مدني":{emoji:"🙂",desc:"أنت مدني. راقب اللاعبين وحاول اكتشاف القاتل. يحتاج اتهامك إلى اتفاق مدنيين اثنين."},
-"المحقق":{emoji:"🕵️",desc:"أنت المحقق. تستطيع توجيه اتهام وحدك. لا تخرج بسبب غمزة القاتل."},
-"الشرطي":{emoji:"👮",desc:"أنت الشرطي. إذا غمز لك القاتل، أعلن ذلك؛ ينكشف القاتل ويخرج فوراً."},
-"الطبيب":{emoji:"👨‍⚕️",desc:"أنت الطبيب. اختر لاعباً واحداً لإنقاذه مرة واحدة خلال اللعبة، وأعلن اختيارك أمام الجميع."}
-};
-let count=5, players=[], rolesList=[], index=0, shown=false, killerName="";
+const roles={"القاتل":{emoji:"🔪",desc:"أنت القاتل. غمّز للاعبين بسرّية من دون أن يراك أحد."},"مدني":{emoji:"🙂",desc:"أنت مدني. راقب اللاعبين وحاول اكتشاف القاتل."},"المحقق":{emoji:"🕵️",desc:"أنت المحقق. تستطيع توجيه اتهام وحدك."},"الشرطي":{emoji:"👮",desc:"أنت الشرطي. إذا غمز لك القاتل، أعلن ذلك؛ ينكشف القاتل ويخرج فوراً."},"الطبيب":{emoji:"👨‍⚕️",desc:"أنت الطبيب. اختر لاعباً واحداً لإنقاذه مرة واحدة."}};
+let count=5,players=[],index=0,shown=false,killerName="";
 let roleCounts={'القاتل':1,'مدني':0,'المحقق':0,'الشرطي':0,'الطبيب':0};
-function changeCount(n){
- let oldNames=[];
- for(let i=0;i<count;i++){let field=document.getElementById('p'+i);oldNames[i]=field?field.value:''}
- count=Math.max(3,Math.min(15,count+n));
- document.getElementById('count').textContent=count;
- players=oldNames.map(name=>({name}));
- renderNames();
-}
+function changeCount(n){let old=[];for(let i=0;i<count;i++){let f=document.getElementById('p'+i);old[i]=f?f.value:''}count=Math.max(3,Math.min(15,count+n));document.getElementById('count').textContent=count;players=old.map(name=>({name}));renderNames()}
 function renderNames(){let box=document.getElementById('names');box.innerHTML='';for(let i=0;i<count;i++){let d=document.createElement('div');d.className='playerrow';let inp=document.createElement('input');inp.placeholder='اسم اللاعب '+(i+1);inp.id='p'+i;inp.value=(players[i]?.name||'');d.appendChild(inp);box.appendChild(d)}}
-function renderRoles(){
- let box=document.getElementById('roleCards');box.innerHTML='';
- Object.entries(roles).forEach(([name,r])=>{
-  if(roleCounts[name]===undefined)roleCounts[name]=0;
-  let d=document.createElement('div');d.className='role';
-  let emoji=document.createElement('div');emoji.className='emoji';emoji.textContent=r.emoji;
-  let title=document.createElement('b');title.textContent=name;
-  let desc=document.createElement('small');desc.textContent=r.desc;
-  d.append(emoji,title,desc);
-  let counter=document.createElement('div');counter.className='role-counter';
-  let minus=document.createElement('button');minus.className='secondary';minus.type='button';minus.textContent='−';
-  minus.disabled=name==='القاتل' && roleCounts[name]<=1;
-  minus.addEventListener('click',()=>changeRoleCount(name,-1));
-  let value=document.createElement('strong');value.textContent=roleCounts[name];
-  let plus=document.createElement('button');plus.className='secondary';plus.type='button';plus.textContent='+';
-  plus.addEventListener('click',()=>changeRoleCount(name,1));
-  counter.append(minus,value,plus);d.appendChild(counter);
-  box.appendChild(d);
- });
-}
-function changeRoleCount(name,delta){
- const next=(roleCounts[name]||0)+delta;
- if(name==='القاتل' && next<1)return;
- if(next<0)return;
- const total=Object.values(roleCounts).reduce((a,b)=>a+b,0)+delta;
- if(total>count){alert('عدد الأدوار المختارة أكبر من عدد اللاعبين. زِد عدد اللاعبين أولاً.');return}
- roleCounts[name]=next;renderRoles();
-}
-function addRole(){alert('الأصناف الموجودة هي أدوار اللعبة. استخدم + و− لتحديد عدد اللاعبين بكل دور.')}
-function deleteRole(){}
-
-function startDeal(){
- players=[];for(let i=0;i<count;i++){let name=document.getElementById('p'+i).value.trim()||('لاعب '+(i+1));players.push({name,role:''})}
- let selectedTotal=Object.values(roleCounts).reduce((a,b)=>a+b,0);
- if(selectedTotal>count){alert('عدد الأدوار المختارة أكبر من عدد اللاعبين.');return}
- if(!roles['مدني'] && selectedTotal<count){alert('أضف صنف المدني أو حدّد أدواراً تكفي لجميع اللاعبين.');return}
- let deck=[];
- Object.entries(roleCounts).forEach(([roleName,amount])=>{
-  for(let i=0;i<amount;i++)deck.push(roleName);
- });
- while(deck.length<count)deck.push('مدني');
- for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
- players.forEach((p,i)=>p.role=deck[i]);killerName=players.filter(p=>p.role==='القاتل').map(p=>p.name).join('، ');
- index=0;shown=false;document.getElementById('setup').classList.add('hidden');document.getElementById('deal').classList.remove('hidden');showCard();
-}
+function renderRoles(){let box=document.getElementById('roleCards');box.innerHTML='';Object.entries(roles).forEach(([name,r])=>{if(roleCounts[name]===undefined)roleCounts[name]=0;let d=document.createElement('div');d.className='role';d.innerHTML=`<div class="emoji">${r.emoji}</div><b>${name}</b><br><small>${r.desc}</small>`;let c=document.createElement('div');c.className='role-counter';let mi=document.createElement('button');mi.className='secondary';mi.textContent='−';mi.disabled=name==='القاتل'&&roleCounts[name]<=1;mi.onclick=()=>changeRoleCount(name,-1);let v=document.createElement('strong');v.textContent=roleCounts[name];let pl=document.createElement('button');pl.className='secondary';pl.textContent='+';pl.onclick=()=>changeRoleCount(name,1);c.append(mi,v,pl);d.appendChild(c);box.appendChild(d)})}
+function changeRoleCount(name,delta){let next=(roleCounts[name]||0)+delta;if(name==='القاتل'&&next<1)return;if(next<0)return;let total=Object.values(roleCounts).reduce((a,b)=>a+b,0)+delta;if(total>count){alert('عدد الأدوار أكبر من عدد اللاعبين.');return}roleCounts[name]=next;renderRoles()}
+function startDeal(){players=[];for(let i=0;i<count;i++){let name=document.getElementById('p'+i).value.trim()||('لاعب '+(i+1));players.push({name,role:''})}let total=Object.values(roleCounts).reduce((a,b)=>a+b,0);if(total>count){alert('عدد الأدوار أكبر من عدد اللاعبين.');return}let deck=[];Object.entries(roleCounts).forEach(([rn,am])=>{for(let i=0;i<am;i++)deck.push(rn)});while(deck.length<count)deck.push('مدني');for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}players.forEach((p,i)=>p.role=deck[i]);killerName=players.filter(p=>p.role==='القاتل').map(p=>p.name).join('، ');index=0;shown=false;document.getElementById('setup').classList.add('hidden');document.getElementById('deal').classList.remove('hidden');showCard()}
 function showCard(){let p=players[index];document.getElementById('dealName').textContent='الدور الآن: '+p.name;document.getElementById('dealProgress').textContent='اللاعب '+(index+1)+' من '+players.length;document.getElementById('secretCard').innerHTML='<div class="big">🃏</div><h2>بطاقتك السرية</h2><div class="hint">اسحب للأعلى لكشف دورك</div>';document.getElementById('roleDescription').classList.add('hidden');document.getElementById('nextDeal').classList.add('hidden');document.getElementById('swipeHint').classList.remove('hidden');shown=false}
-function reveal(){if(shown)return;shown=true;let p=players[index],r=roles[p.role];document.getElementById('secretCard').innerHTML=`<div class="big">${r.emoji}</div><h2>${p.role}</h2><div class="hint">${p.name}</div>`;let desc=document.getElementById('roleDescription');desc.textContent=r.desc;desc.classList.remove('hidden');document.getElementById('nextDeal').classList.remove('hidden');document.getElementById('swipeHint').classList.add('hidden')}
-function nextPlayer(){index++;if(index>=players.length){document.getElementById('deal').classList.add('hidden');document.getElementById('game').classList.remove('hidden')}else showCard()}
-function showEnd(){document.getElementById('game').classList.add('hidden');document.getElementById('end').classList.remove('hidden');document.getElementById('killerResult').textContent='القاتل كان: '+killerName}
-let startY=0;const card=document.getElementById('secretCard');card.addEventListener('touchstart',e=>{startY=e.touches[0].clientY},{passive:true});card.addEventListener('touchend',e=>{if(startY-e.changedTouches[0].clientY>25)reveal()},{passive:true});card.addEventListener('click',reveal);
-renderNames();renderRoles();
-</script>
-</body>
-</html>
+function reveal(){if(shown)return;shown=true;let p=players[index],r=roles[p.role];document.getElementById('secretCard').innerHTML=`<div class="big">${r.emoji}</div><h2>${p.role}</h2><div class="hint">${p.name}</div>`;let desc=document.getElementById('roleDescription

@@ -1,32 +1,34 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قاتل الغمزة | Wink Killer</title>
+<title>قاتل الغمزة 🫣 | Wink Killer</title>
 <style>
-body{margin:0;background:#101a38;color:white;font-family:Arial;padding:15px}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#0a1230,#263d75);color:white;font-family:Arial,sans-serif;padding:14px}
 main{max-width:680px;margin:auto}
-h1{text-align:center;font-size:35px}
-.en{display:block;font-size:14px;color:#9db4ff;font-weight:normal;margin-top:3px}
-.panel{background:#1a2850;border:2px solid #526895;border-radius:20px;padding:17px;margin:14px 0}
-.role{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:16px;margin:14px 0;background:#263b70;border:2px solid #52699e;border-radius:20px}
-.avatar{font-size:32px;background:#314574;padding:10px;border-radius:14px;text-align:center}
-.role b{font-size:21px}
-.role small{grid-column:1/-1;display:block;background:#0b1735;padding:15px;border-radius:14px;line-height:1.9;font-size:16px}
-.counter{display:flex;align-items:center;gap:8px}
-button{border:0;border-radius:12px;padding:13px;color:white;background:#2878e8;font-size:18px;font-weight:bold}
-.counter button{width:52px;height:52px;font-size:30px;padding:0;background:#3289ff;border:2px solid #a8c8ff;border-radius:14px}
-.counter b{font-size:24px;min-width:30px;text-align:center}
-.btn{width:100%;margin-top:12px;padding:16px;font-size:20px}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #526895;background:#0e1834;color:white;font-size:16px}
-.secret-card{height:180px;background:#3289ff;border:2px solid #8dc0ff;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.notice{background:#0e1834;padding:14px;border-radius:14px;margin:12px 0;line-height:1.8}
-.player{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #ffffff22}
-.comment{background:#0e1834;padding:12px;border-radius:12px;margin:8px 0}
+h1{text-align:center;font-size:36px;margin:10px 0}
+h2{font-size:23px}
+.en{display:block;font-size:14px;color:#9db4ff;font-weight:normal;margin-top:4px}
+.panel{background:#1a2850;border:2px solid #526895;border-radius:22px;padding:18px;margin:15px 0}
+.role{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;padding:16px;margin:14px 0;background:#263b70;border:2px solid #52699e;border-radius:20px}
+.avatar{font-size:36px;background:#314574;padding:12px;border-radius:16px;text-align:center}
+.roleinfo b{font-size:21px}
+.roleinfo small{display:block;background:#0b1735;padding:15px;border-radius:14px;line-height:1.9;font-size:15px;margin-top:8px}
+.counter{display:flex;align-items:center;gap:12px}
+button{border:0;border-radius:14px;padding:14px;color:white;background:#2878e8;font-size:18px;font-weight:bold;cursor:pointer}
+.counter button{width:68px !important;height:68px !important;font-size:38px !important;line-height:1;padding:0 !important;background:#3289ff;border:2px solid #a8c8ff;border-radius:18px}
+.counter b{font-size:26px;min-width:30px;text-align:center}
+.btn{width:100%;margin-top:14px;padding:16px;font-size:20px}
+input,select,textarea{width:100%;padding:15px;margin:7px 0;border-radius:14px;border:1px solid #526895;background:#0e1834;color:white;font-size:17px}
+.secret-card{height:200px;background:linear-gradient(145deg,#3289ff,#1748a2);border:3px solid #8dc0ff;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.secret-card b{font-size:25px}
+.secret-card .emoji{font-size:52px}
+.revealed{background:#35466e}
+.notice{background:#0e1834;padding:15px;border-radius:14px;margin:12px 0;line-height:1.8;font-size:16px}
+.player{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid #ffffff22;font-size:17px}
+.comment{background:#0e1834;padding:13px;border-radius:13px;margin:9px 0}
 .hidden{display:none!important}
 .center{text-align:center}
 </style>
@@ -34,51 +36,21 @@ input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;bo
 <body>
 <main>
 <h1>قاتل الغمزة 🫣<span class="en" style="font-size:19px">WINK KILLER</span></h1>
-<p class="center">مين القاتل؟ خليك صاحي للغمزات!<span class="en">Who is the killer? Watch for winks!</span></p>
+<p class="center" style="font-size:17px">مين القاتل؟ خليك صاحي للغمزات!<span class="en">Who is the killer? Watch for winks!</span></p>
+
+<section id="setup">
 <div class="panel">
 <h2>1- اختار الأصناف<span class="en">1- Choose Roles</span></h2>
-<div class="role"><div class="avatar">😈</div><div><b>القاتل</b><span class="en">Killer</span></div><div class="counter"><button onclick="changeRole(0,-1)">-</button><b id="c0">1</b><button onclick="changeRole(0,1)">+</button></div><small><b>وظيفته:</b><br>يقتل بغمزة من غير ما حد يشوفه. إذا بقي حتى النهاية يفوز.<span class="en">Kills by winking without anyone seeing. If he stays till the end, he wins.</span></small></div>
-<div class="role"><div class="avatar">🙂</div><div><b>مدني</b><span class="en">Civilian</span></div><div class="counter"><button onclick="changeRole(1,-1)">-</button><b id="c1">3</b><button onclick="changeRole(1,1)">+</button></div><small><b>وظيفته:</b><br>يراقب الغمزات. يحتاج اتفاق مدنيين اثنين على نفس المتهم.<span class="en">Watches winks. Needs 2 civilians to agree on same suspect.</span></
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قاتل الغمزة / Wink Killer</title>
-<style>
-body{margin:0;background:#101a38;color:white;font-family:Arial;padding:15px}
-main{max-width:680px;margin:auto}
-h1{text-align:center;font-size:34px}
-.panel{background:#1a2850;border:2px solid #526895;border-radius:20px;padding:17px;margin:14px 0}
-.role{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:16px;margin:14px 0;background:#263b70;border-radius:20px}
-.avatar{font-size:32px;background:#314574;padding:10px;border-radius:14px;text-align:center}
-.role b{font-size:20px}
-.role small{grid-column:1/-1;display:block;background:#0b1735;padding:14px;border-radius:14px;line-height:1.8;font-size:15px}
-.counter{display:flex;align-items:center;gap:8px}
-button{border:0;border-radius:12px;padding:13px;color:white;background:#2878e8;font-size:18px;font-weight:bold}
-.counter button{width:52px;height:52px;font-size:30px;padding:0;background:#3289ff;border-radius:14px}
-.counter b{font-size:24px;min-width:30px;text-align:center}
-.btn{width:100%;margin-top:12px;padding:15px;font-size:19px}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #526895;background:#0e1834;color:white;font-size:16px}
-.secret-card{height:180px;background:#3289ff;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.notice{background:#0e1834;padding:14px;border-radius:14px;margin:12px 0}
-.player{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #ffffff22}
-.comment{background:#0e1834;padding:12px;border-radius:12px;margin:8px 0}
-.hidden{display:none!important}
-.center{text-align:center}
-</style>
-</head>
-<body>
-<main>
-<h1>قاتل الغمزة / Wink Killer 🫣</h1>
-<p class="center">مين القاتل؟ خليك صاحي للغمزات! / Who is killer? Watch winks!</p>
-<div class="panel">
-<h2>1- اختار الأصناف / Choose Roles</h2>
-<div class="role"><div class="avatar">😈</div><div><b>القاتل / Killer</b></div><div class="counter"><button onclick="changeRole(0,-1)">-</button><b id="c0">1</b><button onclick="changeRole(0,1)">+</button></div><small><b>وظيفته / Job:</b><br>يقتل بغمزة من غير ما حد يشوفه / Kills by winking without seeing</small></div>
-<div class="role"><div class="avatar">🙂</div><div><b>مدني / Civilian</b></div><div class="counter"><button onclick="changeRole(1,-1)">-</button><b id="c1">3</b><button onclick="changeRole(1,1)">+</button></div><small><b>وظيفته / Job:</b><br>يراقب الغمزات، 2 مدنيين يتفقوا على متهم / Watches winks, 2 agree on suspect</small></div>
-<div class="role"><div class="avatar">🕵️</div><div><b>المحقق / Detective</b></div><div class="counter"><button onclick="changeRole(2,-1)">-</button><b id="c2">1</b><button onclick="changeRole(2,1)">+</button></div><small><b>وظيفته / Job:</b><br>لا يُقتل، يتهم لوحده / Cannot be killed, accuses alone</small></div>
-<div class="role"><div class="avatar">👮</div><div><b>الشرطي / Police</b></div><div class="counter"><button onclick="changeRole(3,-1)">-</button><b id="c3">0</b><button onclick="changeRole(3,1)">+</button></div><small><b>وظيفته / Job:</b><br>اذا حاول القاتل قتله، يخرج القاتل / If killer tries to kill him, killer out</small></div>
-<div class="role"><div class="avatar">👨‍⚕️</div><div><b>الطبيب / Doctor</b></div><div class="counter"><button onclick="changeRole(4,-1)">-</button><b id="c4">1</b><button onclick="changeRole(4,1)">+</button></div><small><b>وظيفته / Job:</b><br>يرجع لاعب واحد مرة واحدة / Brings back 1 player once</small></div>
-<div class="notice">مجموع الأصناف / Total: <b id="total">6</b></div>
+<div id="roles"></div>
+<div class="notice">مجموع الأصناف: <b id="total">6</b><span class="en">Total Roles</span></div>
 </div>
 <div class="panel">
-<h2>2- عدد اللاعبين / Players</h2>
-<div class="counter" style="justify-content:center"><button onclick="changeCount(-1)">-</button><b id="count">6</b><button onclick="changeCount(1)">+</button></div>
-<div id="names"><input class="name" value="لاعب 1"><input class="name" value="لاعب 2"><input class="name" value="لاعب 3"><input class="name" value="لاعب 4"><input class="name" value="لاعب 5"><input class="name" value="لاع
+<h2>2- عدد اللاعبين<span class="en">2- Number of Players</span></h2>
+<div class="counter" style="justify-content:center"><button onclick="changeCount(-1)">−</button><b id="count">6</b><button onclick="changeCount(1)">+</button></div>
+<div id="names"></div>
+<button class="btn" onclick="startGame()">ابدأ اللعبة 🎮<span class="en">START GAME</span></button>
+<p id="error"></p>
+</div>
+</section>
+
+<section id="deal" class="hidden"><div class="panel center"><h2 id="playerTurn"></h2><p>اسحب الكرت للأعلى حتى تشوف دورك بسرية.<span class="en">Swipe card up to see your role secretly</span></p><div class="secret-card" id="card"><span class="emoji">🃏</span><b>اسحب للأعلى</b>

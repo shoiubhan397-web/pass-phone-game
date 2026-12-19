@@ -1,6 +1,44 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+  <!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قاتل الغمزة | Wink Killer</title>
+<style>
+body{margin:0;background:#101a38;color:white;font-family:Arial;padding:15px}
+main{max-width:680px;margin:auto}
+h1{text-align:center;font-size:35px}
+.en{display:block;font-size:14px;color:#9db4ff;font-weight:normal;margin-top:3px}
+.panel{background:#1a2850;border:2px solid #526895;border-radius:20px;padding:17px;margin:14px 0}
+.role{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:16px;margin:14px 0;background:#263b70;border:2px solid #52699e;border-radius:20px}
+.avatar{font-size:32px;background:#314574;padding:10px;border-radius:14px;text-align:center}
+.role b{font-size:21px}
+.role small{grid-column:1/-1;display:block;background:#0b1735;padding:15px;border-radius:14px;line-height:1.9;font-size:16px}
+.counter{display:flex;align-items:center;gap:8px}
+button{border:0;border-radius:12px;padding:13px;color:white;background:#2878e8;font-size:18px;font-weight:bold}
+.counter button{width:52px;height:52px;font-size:30px;padding:0;background:#3289ff;border:2px solid #a8c8ff;border-radius:14px}
+.counter b{font-size:24px;min-width:30px;text-align:center}
+.btn{width:100%;margin-top:12px;padding:16px;font-size:20px}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #526895;background:#0e1834;color:white;font-size:16px}
+.secret-card{height:180px;background:#3289ff;border:2px solid #8dc0ff;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.notice{background:#0e1834;padding:14px;border-radius:14px;margin:12px 0;line-height:1.8}
+.player{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #ffffff22}
+.comment{background:#0e1834;padding:12px;border-radius:12px;margin:8px 0}
+.hidden{display:none!important}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>قاتل الغمزة 🫣<span class="en" style="font-size:19px">WINK KILLER</span></h1>
+<p class="center">مين القاتل؟ خليك صاحي للغمزات!<span class="en">Who is the killer? Watch for winks!</span></p>
+<div class="panel">
+<h2>1- اختار الأصناف<span class="en">1- Choose Roles</span></h2>
+<div class="role"><div class="avatar">😈</div><div><b>القاتل</b><span class="en">Killer</span></div><div class="counter"><button onclick="changeRole(0,-1)">-</button><b id="c0">1</b><button onclick="changeRole(0,1)">+</button></div><small><b>وظيفته:</b><br>يقتل بغمزة من غير ما حد يشوفه. إذا بقي حتى النهاية يفوز.<span class="en">Kills by winking without anyone seeing. If he stays till the end, he wins.</span></small></div>
+<div class="role"><div class="avatar">🙂</div><div><b>مدني</b><span class="en">Civilian</span></div><div class="counter"><button onclick="changeRole(1,-1)">-</button><b id="c1">3</b><button onclick="changeRole(1,1)">+</button></div><small><b>وظيفته:</b><br>يراقب الغمزات. يحتاج اتفاق مدنيين اثنين على نفس المتهم.<span class="en">Watches winks. Needs 2 civilians to agree on same suspect.</span></
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>قاتل الغمزة / Wink Killer</title>

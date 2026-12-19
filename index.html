@@ -1,34 +1,117 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<style>
+*{
+  -webkit-user-select:none !important;
+  user-select:none !important;
+  -webkit-touch-callout:none !important;
+}
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>قاتل الغمزة 🫣 | Wink Killer</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#0a1230,#263d75);color:white;font-family:Arial,sans-serif;padding:14px}
+body{
+ margin:0;
+ background:linear-gradient(145deg,#101a38,#263d75);
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:15px;
+}
 main{max-width:680px;margin:auto}
-h1{text-align:center;font-size:36px;margin:10px 0}
-h2{font-size:23px}
-.en{display:block;font-size:14px;color:#9db4ff;font-weight:normal;margin-top:4px}
-.panel{background:#1a2850;border:2px solid #526895;border-radius:22px;padding:18px;margin:15px 0}
-.role{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;padding:16px;margin:14px 0;background:#263b70;border:2px solid #52699e;border-radius:20px}
-.avatar{font-size:36px;background:#314574;padding:12px;border-radius:16px;text-align:center}
-.roleinfo b{font-size:21px}
-.roleinfo small{display:block;background:#0b1735;padding:15px;border-radius:14px;line-height:1.9;font-size:15px;margin-top:8px}
-.counter{display:flex;align-items:center;gap:12px}
-button{border:0;border-radius:14px;padding:14px;color:white;background:#2878e8;font-size:18px;font-weight:bold;cursor:pointer}
-.counter button{width:68px !important;height:68px !important;font-size:38px !important;line-height:1;padding:0 !important;background:#3289ff;border:2px solid #a8c8ff;border-radius:18px}
-.counter b{font-size:26px;min-width:30px;text-align:center}
-.btn{width:100%;margin-top:14px;padding:16px;font-size:20px}
-input,select,textarea{width:100%;padding:15px;margin:7px 0;border-radius:14px;border:1px solid #526895;background:#0e1834;color:white;font-size:17px}
-.secret-card{height:200px;background:linear-gradient(145deg,#3289ff,#1748a2);border:3px solid #8dc0ff;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.secret-card b{font-size:25px}
-.secret-card .emoji{font-size:52px}
+h1{text-align:center;font-size:35px}
+h2{font-size:22px}
+.en{display:block;font-size:14px;color:#9db4ff;font-weight:normal;margin-top:3px}
+.panel{
+ background:#1a2850;
+ border:1px solid #526895;
+ border-radius:20px;
+ padding:17px;
+ margin:14px 0;
+}
+.role{
+ display:grid;
+ grid-template-columns:55px 1fr auto;
+ gap:12px;
+ align-items:center;
+ padding:14px;
+ margin:12px 0;
+ background:#263b70;
+ border:1px solid #52699e;
+ border-radius:18px;
+}
+.avatar{
+ font-size:32px;
+ background:#314574;
+ padding:10px;
+ border-radius:14px;
+ text-align:center;
+}
+.roleinfo{display:contents}
+.roleinfo b{font-size:19px}
+.roleinfo small{
+ grid-column:1/-1;
+ background:#0b1735;
+ padding:16px;
+ border-radius:14px;
+ line-height:1.8;
+ font-size:15px;
+}
+.counter{display:flex;align-items:center;gap:10px}
+button{
+ border:0;
+ border-radius:12px;
+ padding:12px;
+ color:white;
+ background:#2878e8;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.counter button{width:68px;height:68px;padding:0;font-size:36px;background:#3289ff;border:2px solid #a8c8ff;border-radius:18px}
+.counter b{font-size:24px;min-width:28px;text-align:center}
+.btn{width:100%;margin-top:12px}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ margin:6px 0;
+ border-radius:12px;
+ border:1px solid #526895;
+ background:#0e1834;
+ color:white;
+ font-size:16px;
+}
+.secret-card{
+ height:175px;
+ background:linear-gradient(145deg,#3289ff,#1748a2);
+ border:2px solid #8dc0ff;
+ border-radius:20px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ touch-action:none;
+ user-select:none;
+}
+.secret-card b{font-size:23px}
+.secret-card .emoji{font-size:45px}
 .revealed{background:#35466e}
-.notice{background:#0e1834;padding:15px;border-radius:14px;margin:12px 0;line-height:1.8;font-size:16px}
-.player{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid #ffffff22;font-size:17px}
-.comment{background:#0e1834;padding:13px;border-radius:13px;margin:9px 0}
+.notice{
+ background:#0e1834;
+ padding:14px;
+ border-radius:14px;
+ margin:12px 0;
+ line-height:1.7;
+}
+.player{
+ display:flex;
+ justify-content:space-between;
+ padding:12px;
+ border-bottom:1px solid #ffffff22;
+}
+.comment{background:#0e1834;padding:12px;border-radius:12px;margin:8px 0}
 .hidden{display:none!important}
 .center{text-align:center}
 </style>
@@ -36,21 +119,10 @@ input,select,textarea{width:100%;padding:15px;margin:7px 0;border-radius:14px;bo
 <body>
 <main>
 <h1>قاتل الغمزة 🫣<span class="en" style="font-size:19px">WINK KILLER</span></h1>
-<p class="center" style="font-size:17px">مين القاتل؟ خليك صاحي للغمزات!<span class="en">Who is the killer? Watch for winks!</span></p>
-
+<p class="center">مين القاتل؟ خليك صاحي للغمزات!<span class="en">Who is the killer? Watch for winks!</span></p>
 <section id="setup">
 <div class="panel">
 <h2>1- اختار الأصناف<span class="en">1- Choose Roles</span></h2>
 <div id="roles"></div>
-<div class="notice">مجموع الأصناف: <b id="total">6</b><span class="en">Total Roles</span></div>
-</div>
-<div class="panel">
-<h2>2- عدد اللاعبين<span class="en">2- Number of Players</span></h2>
-<div class="counter" style="justify-content:center"><button onclick="changeCount(-1)">−</button><b id="count">6</b><button onclick="changeCount(1)">+</button></div>
-<div id="names"></div>
-<button class="btn" onclick="startGame()">ابدأ اللعبة 🎮<span class="en">START GAME</span></button>
-<p id="error"></p>
-</div>
-</section>
-
-<section id="deal" class="hidden"><div class="panel center"><h2 id="playerTurn"></h2><p>اسحب الكرت للأعلى حتى تشوف دورك بسرية.<span class="en">Swipe card up to see your role secretly</span></p><div class="secret-card" id="card"><span class="emoji">🃏</span><b>اسحب للأعلى</b>
+<div class="notice">
+مجموع الأصناف: <b id="total">6</b><span

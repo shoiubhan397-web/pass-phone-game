@@ -14,10 +14,10 @@ h1{text-align:center;font-size:35px}
 .avatar{font-size:32px;background:#314574;padding:10px;border-radius:14px;text-align:center}
 .role b{font-size:21px}
 .role small{grid-column:1/-1;display:block;background:#0b1735;padding:15px;border-radius:14px;line-height:1.9;font-size:16px}
-.counter{display:flex;align-items:center;gap:10px}
+.counter{display:flex;align-items:center;gap:8px}
 button{border:0;border-radius:12px;padding:13px;color:white;background:#2878e8;font-size:18px;font-weight:bold}
-.counter button{width:68px;height:68px;font-size:36px;padding:0;background:#3289ff;border:2px solid #a8c8ff;border-radius:18px}
-.counter b{font-size:26px;min-width:30px;text-align:center}
+.counter button{width:52px;height:52px;font-size:30px;padding:0;background:#3289ff;border:2px solid #a8c8ff;border-radius:14px}
+.counter b{font-size:24px;min-width:30px;text-align:center}
 .btn{width:100%;margin-top:12px;padding:16px;font-size:20px}
 input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #526895;background:#0e1834;color:white;font-size:16px}
 .secret-card{height:180px;background:#3289ff;border:2px solid #8dc0ff;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -30,71 +30,4 @@ input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;bo
 </head>
 <body>
 <main>
-<h1>قاتل الغمزة 🫣<span class="en" style="font-size:19px">WINK KILLER</span></h1>
-<p class="center">مين القاتل؟ خليك صاحي للغمزات!<span class="en">Who is the killer? Watch for winks!</span></p>
-
-<div class="panel">
-<h2>1- اختار الأصناف<span class="en">1- Choose Roles</span></h2>
-
-<div class="role">
-<div class="avatar">😈</div>
-<div><b>القاتل</b><span class="en">Killer</span></div>
-<div class="counter"><button onclick="changeRole(0,-1)">-</button><b id="c0">1</b><button onclick="changeRole(0,1)">+</button></div>
-<small><b>وظيفته:</b><br>يقتل بغمزة من غير ما حد يشوفه. إذا بقي حتى النهاية يفوز.<span class="en">Kills by winking without anyone seeing. If he stays till the end, he wins.</span></small>
-</div>
-
-<div class="role">
-<div class="avatar">🙂</div>
-<div><b>مدني</b><span class="en">Civilian</span></div>
-<div class="counter"><button onclick="changeRole(1,-1)">-</button><b id="c1">3</b><button onclick="changeRole(1,1)">+</button></div>
-<small><b>وظيفته:</b><br>يراقب الغمزات. يحتاج اتفاق مدنيين اثنين على نفس المتهم.<span class="en">Watches winks. Needs 2 civilians to agree on same suspect.</span></small>
-</div>
-
-<div class="role">
-<div class="avatar">🕵️</div>
-<div><b>المحقق</b><span class="en">Detective</span></div>
-<div class="counter"><button onclick="changeRole(2,-1)">-</button><b id="c2">1</b><button onclick="changeRole(2,1)">+</button></div>
-<small><b>وظيفته:</b><br>لا يُقتل، ويستطيع اتهام لاعب بمفرده.<span class="en">Cannot be killed, can accuse a player alone.</span></small>
-</div>
-
-<div class="role">
-<div class="avatar">👮</div>
-<div><b>الشرطي</b><span class="en">Police</span></div>
-<div class="counter"><button onclick="changeRole(3,-1)">-</button><b id="c3">0</b><button onclick="changeRole(3,1)">+</button></div>
-<small><b>وظيفته:</b><br>إذا حاول القاتل قتله بالغمزة، يخرج القاتل بدلًا منه.<span class="en">If killer tries to kill him by winking, killer goes out instead.</span></small>
-</div>
-
-<div class="role">
-<div class="avatar">👨‍⚕️</div>
-<div><b>الطبيب</b><span class="en">Doctor</span></div>
-<div class="counter"><button onclick="changeRole(4,-1)">-</button><b id="c4">1</b><button onclick="changeRole(4,1)">+</button></div>
-<small><b>وظيفته:</b><br>يستطيع إرجاع لاعب واحد خرج من اللعبة مرة واحدة فقط.<span class="en">Can bring back 1 player who left the game, only once.</span></small>
-</div>
-
-<div class="notice">مجموع الأصناف: <b id="total">6</b><span class="en">Total Roles</span></div>
-</div>
-
-<div class="panel">
-<h2>2- عدد اللاعبين<span class="en">2- Number of Players</span></h2>
-<div class="counter" style="justify-content:center"><button onclick="changeCount(-1)">-</button><b id="count">6</b><button onclick="changeCount(1)">+</button></div>
-<div id="names">
-<input class="name" value="لاعب 1">
-<input class="name" value="لاعب 2">
-<input class="name" value="لاعب 3">
-<input class="name" value="لاعب 4">
-<input class="name" value="لاعب 5">
-<input class="name" value="لاعب 6">
-</div>
-<button class="btn" onclick="startGame()">ابدأ اللعبة 🎮<span class="en">START GAME</span></button>
-<p id="error"></p>
-</div>
-
-<div id="deal" class="hidden"><div class="panel center"><h2 id="playerTurn"></h2><p>اسحب الكرت للأعلى حتى تشوف دورك بسرية.<span class="en">Swipe card up to see your role secretly</span></p><div class="secret-card" id="card"><span style="font-size:45px">🃏</span><b>اسحب للأعلى</b><span class="en" style="color:white">Swipe Up</span></div><div id="reveal" class="notice hidden"></div><button id="next" class="btn hidden" onclick="nextPlayer()">إخفاء الدور واللاعب التالي<span class="en">Hide & Next Player</span></button></div></div>
-
-<div id="game" class="hidden">
-<div class="panel"><h2 class="center">يقتل القاتل بغمزة 🫣<span class="en">Killer kills by winking</span></h2><p>إذا غمز لك أحد، انتظر ثانيتين واعقد ذراعيك.<span class="en">If winked at, wait 2 sec & cross arms</span></p><div class="notice">اللاعبون الأحياء: <b id="alive">0</b><span class="en">Alive Players</span></div><div id="playerList"></div></div>
-<div class="panel"><h2>إدارة الجولة<span class="en">Round Control</span></h2><label>اللاعب الذي خرج:<span class="en">Player Out:</span></label><select id="victim"></select><button class="btn" style="background:#b53d59" onclick="killPlayer()">تأكيد الخروج<span class="en">Confirm Out</span></button><button class="btn" onclick="revive()">الطبيب: إرجاع لاعب<span class="en">Doctor: Revive Player</span></button><p id="doctorStatus"></p><hr><h2>التصويت<span class="en">Voting</span></h2><select id="suspect"></select><button class="btn" onclick="vote()">تأكيد الاتهام<span class="en">Confirm Accusation</span></button></div>
-<button class="btn" onclick="endGame()">إنهاء اللعبة وكشف الأدوار<span class="en">End Game & Reveal Roles</span></button>
-</div>
-
-<div id="end" class="hidden"><div class="panel center"><h1>🏆 انتهت اللعبة!<span class="en">Game Over!</span></h1><div id="
+<h1>قات

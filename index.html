@@ -10,145 +10,98 @@ body{background:#7C4DFF;min-height:100vh}
 .top{padding:15px;display:flex;justify-content:space-between;align-items:center;color:white}
 .coins{background:#FFD93D;color:#000;padding:8px 14px;border-radius:20px;font-weight:bold}
 .grid{padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.card{padding:15px;border-radius:25px;text-align:center;color:white;cursor:pointer}
+.card{padding:15px;border-radius:25px;text-align:center;color:white}
 .card img{width:100%;height:120px;object-fit:cover;border-radius:15px}
 .card h3{margin:10px 0 5px}
-.card p{font-size:13px}
 .price{background:#000;color:#FFD93D;padding:6px 12px;border-radius:10px;display:inline-block;margin-top:8px;font-weight:bold}
 .screen{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#7C4DFF;z-index:10;padding:20px;text-align:center;color:white;overflow:auto}
 .screen.active{display:block}
-.back{background:white;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;margin-bottom:15px}
-.big-btn{background:#FFD93D;border:none;padding:16px;width:100%;border-radius:15px;font-size:20px;font-weight:bold;margin-top:15px;cursor:pointer}
-.player-btn{background:white;border:none;padding:14px;margin:5px;border-radius:15px;font-weight:bold;width:45%;cursor:pointer}
+.back{background:white;border:none;padding:10px 20px;border-radius:20px;font-weight:bold}
+.big-btn{background:#FFD93D;border:none;padding:16px;width:100%;border-radius:15px;font-size:20px;font-weight:bold;margin-top:15px}
+.player-btn{background:white;border:none;padding:14px;margin:5px;border-radius:15px;font-weight:bold;width:45%}
 input,select{padding:12px;width:90%;border-radius:12px;border:none;margin:5px;font-size:16px}
-.wheel{width:220px;height:220px;border-radius:50%;background:conic-gradient(#FF6B6B 0 25%, #FFD93D 0 50%, #2ED573 0 75%, #FF9F43 0 100%);margin:20px auto;display:flex;align-items:center;justify-content:center;border:8px solid white;transition:transform 3s ease-out}
+.wheel{width:220px;height:220px;border-radius:50%;background:conic-gradient(#FF6B6B 0 25%, #FFD93D 0 50%, #2ED573 0 75%, #FF9F43 0 100%);margin:20px auto;display:flex;align-items:center;justify-content:center;border:8px solid white;transition:transform 3s}
 .wheel span{background:white;padding:15px;border-radius:50%;font-size:30px}
 </style>
 </head>
 <body>
 
-<!-- الأعلى -->
-<div class="top"><h2>🎮 العبها خويك</h2><div class="coins">🪙 <span id="coinText">0</span> عملة</div></div>
-<p style="text-align:center;color:white;">العب واجمع عملات واشتري ألعاب!</p>
+<div class="top"><h2>العبها خويك</h2><div class="coins">🪙 <span id="coinText">0</span></div></div>
 <div style="text-align:center;margin:10px;">
-  <button onclick="openScreen('wheelScreen')" style="background:#FFD93D;border:none;padding:12px 25px;border-radius:20px;font-weight:bold;">🎡 عجلة الحظ - اربح 10000!</button>
-  <button onclick="openIdea()" style="background:#FFD93D;border:none;padding:12px;border-radius:20px;font-weight:bold;margin-right:5px;">💡 عطني فكرة</button>
+<button onclick="openScreen('wheelScreen')" style="background:#FFD93D;border:none;padding:12px 25px;border-radius:20px;font-weight:bold;">🎡 عجلة الحظ</button>
+<button onclick="openIdea()" style="background:#FFD93D;border:none;padding:12px;border-radius:20px;font-weight:bold;">💡 عطني فكرة</button>
 </div>
 
-<!-- المكعبات - مع الصور جواها -->
+<!-- المكعبات مع الصور -->
 <div class="grid">
-  <div class="card" style="background:#FF9F43" onclick="openScreen('gamzaScreen')">
-    <img src="gamza.jpg">
-    <h3>الغمزة</h3><p>اكشف القاتل واربح 30 عملة!</p><div style="background:#fff;color:#000;padding:5px;border-radius:10px;margin-top:5px;font-weight:bold;">مجانية ✅</div>
-  </div>
-  <div class="card" style="background:#FF6B6B" onclick="openScreen('bombScreen')">
-    <img src="bomb.jpg">
-    <h3>القنبلة</h3><p>مرر قبل ما تنفجر!</p><div style="background:#fff;color:#000;padding:5px;border-radius:10px;margin-top:5px;font-weight:bold;">مجانية ✅</div>
-  </div>
-  <div class="card" style="background:#2ED573" onclick="tryOpen('muhtal',100,'muhtalScreen')">
-    <img src="muhtal.jpg">
-    <h3>المحتال</h3><p>واحد فيكم خاين!</p><span class="price" id="muhtalPrice">🔒 100 عملة</span>
-  </div>
-  <div class="card" style="background:#FF4757" onclick="tryOpen('tahadi',200,'tahadiScreen')">
-    <img src="cover.jpg">
-    <h3>لعبة التحدي</h3><p>تحدي السرعة!</p><span class="price" id="tahadiPrice">🔒 200 عملة</span>
-  </div>
-  <div class="card" style="background:#1E90FF;grid-column:span 2;" onclick="tryOpen('asila',1000,'asilaScreen')">
-    <img src="cover.jpg" style="height:130px;">
-    <h3>لعبة الملك 👑</h3><p>أقوى لعبة!</p><span class="price" id="asilaPrice">🔒 1000 عملة</span>
-  </div>
+<div class="card" style="background:#FF9F43" onclick="openScreen('gamzaScreen')"><img src="gamza.jpg"><h3>الغمزة</h3><p>اكشف القاتل +30 عملة</p><div style="background:#fff;color:#000;padding:5px;border-radius:10px;margin-top:5px;font-weight:bold;">مجانية</div></div>
+<div class="card" style="background:#FF6B6B" onclick="openScreen('bombScreen')"><img src="bomb.jpg"><h3>القنبلة</h3><p>مرر قبل ما تنفجر!</p><div style="background:#fff;color:#000;padding:5px;border-radius:10px;margin-top:5px;font-weight:bold;">مجانية</div></div>
+<div class="card" style="background:#2ED573" onclick="tryOpen('muhtal',100,'muhtalScreen')"><img src="muhtal.jpg"><h3>المحتال</h3><p>مين الخاين؟</p><span class="price" id="muhtalPrice">100 عملة</span></div>
+<div class="card" style="background:#FF4757" onclick="tryOpen('tahadi',200,'tahadiScreen')"><img src="cover.jpg"><h3>التحدي</h3><p>تحدي السرعة</p><span class="price" id="tahadiPrice">200 عملة</span></div>
+<div class="card" style="background:#1E90FF;grid-column:span 2;" onclick="tryOpen('asila',1000,'asilaScreen')"><img src="cover.jpg" style="height:130px;"><h3>الملك 👑</h3><p>أقوى لعبة</p><span class="price" id="asilaPrice">1000 عملة</span></div>
 </div>
 
-<!-- الغمزة الأصلية مع أسماء وأصناف -->
+<!-- الغمزة -->
 <div id="gamzaScreen" class="screen">
-  <button class="back" onclick="closeScreen()">⬅ رجوع</button>
-  <h1>الغمزة</h1>
-  <h3 style="margin:15px;">1. أسماء اللاعبين:</h3>
-  <input id="p1" placeholder="اسم اللاعب 1"><input id="p2" placeholder="اسم اللاعب 2"><input id="p3" placeholder="اسم اللاعب 3"><input id="p4" placeholder="اسم اللاعب 4">
-  <h3 style="margin:15px;">2. اختار الصنف:</h3>
-  <select id="gamzaCat"><option>🐶 حيوانات</option><option>🍕 أكل</option><option>⭐ مشاهير</option><option>🌍 بلاد</option><option>🎬 أفلام</option><option>🏠 أشياء بالبيت</option></select>
-  <button class="big-btn" onclick="startGamzaReal()">بلش اللعبة! 🚀</button>
-  <div id="gamzaPlay" style="display:none;margin-top:20px;">
-    <h2 id="gamzaTurn"></h2><p>الصنف: <b id="gamzaCatShow"></b></p>
-    <div id="gamzaCards"></div><p id="gamzaMsg" style="margin:15px;font-weight:bold;"></p>
-    <button class="big-btn" style="background:white;" onclick="showAsk('exit')">خروج ✖</button>
-  </div>
+<button class="back" onclick="closeScreen()">رجوع</button><h1>الغمزة</h1>
+<input id="p1" placeholder="اسم اللاعب 1"><input id="p2" placeholder="اسم اللاعب 2"><input id="p3" placeholder="اسم اللاعب 3"><input id="p4" placeholder="اسم اللاعب 4">
+<select id="gamzaCat"><option>حيوانات</option><option>أكل</option><option>مشاهير</option><option>بلاد</option><option>أفلام</option><option>أشياء بالبيت</option></select>
+<button class="big-btn" onclick="startGamzaReal()">بلش!</button>
+<div id="gamzaPlay" style="display:none;"><h2 id="gamzaTurn"></h2><p>الصنف: <b id="gamzaCatShow"></b></p><div id="gamzaCards"></div><p id="gamzaMsg"></p></div>
 </div>
 
 <!-- القنبلة -->
 <div id="bombScreen" class="screen">
-  <button class="back" onclick="closeScreen()">⬅ رجوع</button><h1>القنبلة</h1><p>مرر التلفون بسرعة!</p>
-  <img src="bomb.jpg" style="width:180px;height:180px;object-fit:cover;border-radius:20px;margin:20px;">
-  <h2 id="bombText">اكبس بلش</h2><button class="big-btn" onclick="startBomb()">بلش! 💣</button>
+<button class="back" onclick="closeScreen()">رجوع</button><h1>القنبلة</h1>
+<img src="bomb.jpg" style="width:180px;height:180px;object-fit:cover;border-radius:20px;margin:20px;">
+<h2 id="bombText">اكبس بلش</h2><button class="big-btn" onclick="startBomb()">بلش!</button>
 </div>
 
 <!-- المحتال -->
 <div id="muhtalScreen" class="screen">
-  <button class="back" onclick="closeScreen()">⬅ رجوع</button><h1>المحتال</h1>
-  <img src="muhtal.jpg" style="width:180px;height:120px;object-fit:cover;border-radius:20px;">
-  <p>خمن مين المحتال واربح 30 عملة!</p><div id="muhtalPlayers"></div><p id="muhtalMsg"></p>
-  <button class="big-btn" onclick="startMuhtal()">جولة جديدة 🔄</button>
+<button class="back" onclick="closeScreen()">رجوع</button><h1>المحتال</h1>
+<img src="muhtal.jpg" style="width:180px;height:120px;object-fit:cover;border-radius:20px;">
+<div id="muhtalPlayers"></div><p id="muhtalMsg"></p><button class="big-btn" onclick="startMuhtal()">جولة جديدة</button>
 </div>
 
 <!-- التحدي -->
 <div id="tahadiScreen" class="screen">
-  <button class="back" onclick="closeScreen()">⬅ رجوع</button><h1>⚡ التحدي</h1><p>اكبس 20 مرة!</p><h1 id="tahadiCount">0 / 20</h1><button class="big-btn" onclick="tahadiClick()">اكبسسس! ⚡</button>
+<button class="back" onclick="closeScreen()">رجوع</button><h1>التحدي</h1><h1 id="tahadiCount">0 / 20</h1><button class="big-btn" onclick="tahadiClick()">اكبسسس!</button>
 </div>
 
 <!-- الملك -->
 <div id="asilaScreen" class="screen">
-  <button class="back" onclick="closeScreen()">⬅ رجوع</button><h1>👑 الملك</h1><button class="big-btn" onclick="kingChallenge()">اعطيني تحدي 👑</button><h2 id="kingText" style="margin-top:20px;"></h2>
+<button class="back" onclick="closeScreen()">رجوع</button><h1>الملك</h1><button class="big-btn" onclick="kingChallenge()">اعطيني تحدي</button><h2 id="kingText"></h2>
 </div>
 
 <!-- عجلة الحظ -->
 <div id="wheelScreen" class="screen">
-  <button class="back" onclick="closeScreen()">⬅ رجوع</button><h1>🎡 عجلة الحظ</h1>
-  <div class="wheel" id="wheel"><span>🎁</span></div><h2 id="wheelMsg">يلا دور!</h2><button class="big-btn" onclick="spinWheel()">دوّر العجلة! 🎡</button>
+<button class="back" onclick="closeScreen()">رجوع</button><h1>عجلة الحظ</h1><div class="wheel" id="wheel"><span>🎁</span></div><h2 id="wheelMsg">يلا دور!</h2><button class="big-btn" onclick="spinWheel()">دوّر!</button>
 </div>
 
-<!-- صندوق نعم / لا -->
+<!-- نعم / لا -->
 <div id="askBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:999;justify-content:center;align-items:center;">
-  <div style="background:white;padding:25px;border-radius:20px;width:85%;text-align:center;">
-    <h2 id="askTitle" style="color:#000;">بدك تكمل؟</h2>
-    <button onclick="askYes()" style="background:#2ED573;color:white;border:none;padding:15px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;">نعم 👍</button>
-    <button onclick="askNo()" style="background:#FF6B6B;color:white;border:none;padding:15px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;margin-top:10px;">لا ✖</button>
-  </div>
-</div>
+<div style="background:white;padding:25px;border-radius:20px;width:85%;text-align:center;">
+<h2 id="askTitle" style="color:#000;">بدك تكمل؟</h2>
+<button onclick="askYes()" style="background:#2ED573;color:white;border:none;padding:15px;width:100%;border-radius:12px;font-weight:bold;">نعم</button>
+<button onclick="askNo()" style="background:#FF6B6B;color:white;border:none;padding:15px;width:100%;border-radius:12px;font-weight:bold;margin-top:10px;">لا</button>
+</div></div>
 
 <script>
 let coins=parseInt(localStorage.getItem('coins')||'0');
 let owned=JSON.parse(localStorage.getItem('owned')||'["gamza","bomb"]');
-let gamzaPlayers=[], gamzaKiller=0, muhtalKiller=0, tahadiN=0, askMode='', spinning=false, bombT;
-function save(){ localStorage.setItem('coins',coins); localStorage.setItem('owned',JSON.stringify(owned)); document.getElementById('coinText').innerText=coins; if(owned.includes('muhtal')) document.getElementById('muhtalPrice').innerText='مفتوحة ✅'; if(owned.includes('tahadi')) document.getElementById('tahadiPrice').innerText='مفتوحة ✅'; if(owned.includes('asila')) document.getElementById('asilaPrice').innerText='مفتوحة ✅'; }
-function playWin(){ try{ let ctx=new (window.AudioContext||window.webkitAudioContext)(); let o=ctx.createOscillator(); o.connect(ctx.destination); o.frequency.value=880; o.start(); setTimeout(()=>{o.frequency.value=1200;},150); setTimeout(()=>o.stop(),400); }catch(e){} }
-function addCoins(n){ coins+=n; save(); playWin(); alert('مبروك! ربحت '+n+' عملة 🪙'); }
-function openScreen(id){ document.getElementById(id).classList.add('active'); }
-function closeScreen(){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); }
-function tryOpen(name,price,screen){ if(owned.includes(name)){ openScreen(screen); return; } if(coins>=price){ if(confirm('بدك تشتريها بـ '+price+' عملة؟')){ coins-=price; owned.push(name); save(); openScreen(screen); } } else alert('معك '+coins+' بس! بدك '+price); }
-function startGamzaReal(){
-  gamzaPlayers=[]; for(let i=1;i<=4;i++){ let v=document.getElementById('p'+i).value; if(v=="") v="لاعب "+i; gamzaPlayers.push(v); }
-  document.getElementById('gamzaCatShow').innerText=document.getElementById('gamzaCat').value;
-  gamzaKiller=Math.floor(Math.random()*4); document.getElementById('gamzaPlay').style.display='block'; showGamzaTurn();
-}
-function showGamzaTurn(){
-  let h=''; gamzaPlayers.forEach((n,idx)=>{ let role=(idx==gamzaKiller)?"انت القاتل! غمز واقتل!":"انت بريء! دور على القاتل!"; h+='<button class="player-btn" onclick="alert(\''+n+' : '+role+'\')">👀 '+n+'</button>'; });
-  h+='<br><button class="big-btn" onclick="gamzaVote()">الكل شاف؟ صوتو مين القاتل! 🗳️</button>';
-  document.getElementById('gamzaCards').innerHTML=h; document.getElementById('gamzaMsg').innerText="كل واحد يكبس على اسمو لحالو!";
-}
-function gamzaVote(){ let h='<h3>صوتو مين القاتل؟</h3>'; gamzaPlayers.forEach((n,idx)=>{ h+='<button class="player-btn" onclick="checkGamzaKiller('+idx+')">'+n+'</button>'; }); document.getElementById('gamzaCards').innerHTML=h; }
-function checkGamzaKiller(idx){ if(idx==gamzaKiller){ document.getElementById('gamzaMsg').innerText="صح! كشفتو القاتل: "+gamzaPlayers[idx]+" 🎉"; addCoins(30); } else document.getElementById('gamzaMsg').innerText="غلط! القاتل الحقيقي هو "+gamzaPlayers[gamzaKiller]; document.getElementById('gamzaCards').innerHTML+='<br><button class="big-btn" onclick="startGamzaReal()">جولة جديدة 🔄</button>'; }
-function startMuhtal(){ muhtalKiller=Math.floor(Math.random()*4); let h=''; for(let i=1;i<=4;i++){ h+='<button class="player-btn" onclick="guessMuhtal('+i+')">لاعب '+i+'</button>'; } document.getElementById('muhtalPlayers').innerHTML=h; }
-function guessMuhtal(n){ if(n==muhtalKiller+1){ document.getElementById('muhtalMsg').innerText='صح!'; addCoins(30); startMuhtal(); } else document.getElementById('muhtalMsg').innerText='غلط!'; }
-function startBomb(){ document.getElementById('bombText').innerText='مرر بسرعة!!'; let time=Math.floor(Math.random()*15)+10,c=0; clearInterval(bombT); bombT=setInterval(()=>{ c++; if(c>=time){ clearInterval(bombT); document.getElementById('bombText').innerText='بوووم! خسرت!'; setTimeout(()=>showAsk('continue'),500); } },1000); }
-function tahadiClick(){ tahadiN++; document.getElementById('tahadiCount').innerText=tahadiN+' / 20'; if(tahadiN>=20){ tahadiN=0; addCoins(30); document.getElementById('tahadiCount').innerText='0 / 20'; } }
-function kingChallenge(){ let arr=['قلد صوت قطة','ارقص 10 ثواني','احكي نكتة','قلد صاحبك','غني أغنية']; document.getElementById('kingText').innerText=arr[Math.floor(Math.random()*arr.length)]; }
-function spinWheel(){ if(spinning) return; spinning=true; let deg=360*5+Math.floor(Math.random()*360); document.getElementById('wheel').style.transform='rotate('+deg+'deg)'; setTimeout(()=>{ spinning=false; let prizes=[100,100,1000,100,10000,100,1000,100]; let p=prizes[Math.floor(Math.random()*prizes.length)]; document.getElementById('wheelMsg').innerText='ربحت '+p+' عملة!! 🎉'; addCoins(p); },3200); }
-function showAsk(mode){ askMode=mode; document.getElementById('askTitle').innerText = mode=='continue' ? 'بدك تكمل اللعبة؟' : 'بدك تخرج من اللعبة؟'; document.getElementById('askBox').style.display='flex'; }
-function askYes(){ document.getElementById('askBox').style.display='none'; if(askMode=='continue') startBomb(); else closeScreen(); }
-function askNo(){ document.getElementById('askBox').style.display='none'; closeScreen(); }
-function askExit(){ showAsk('exit'); }
-function openIdea(){ let i=prompt('عندك فكرة لعبة جديدة؟ اكتبها:'); if(i) alert('شكرا! وصلتني: '+i); }
-startMuhtal(); save();
-</script>
-</body>
-</html>
+let gamzaPlayers=[],gamzaKiller=0,muhtalKiller=0,tahadiN=0,askMode='',spinning=false,bombT;
+function save(){localStorage.setItem('coins',coins);localStorage.setItem('owned',JSON.stringify(owned));document.getElementById('coinText').innerText=coins;if(owned.includes('muhtal'))document.getElementById('muhtalPrice').innerText='مفتوحة';if(owned.includes('tahadi'))document.getElementById('tahadiPrice').innerText='مفتوحة';if(owned.includes('asila'))document.getElementById('asilaPrice').innerText='مفتوحة';}
+function playWin(){try{let c=new (window.AudioContext||window.webkitAudioContext)();let o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.frequency.value=1200;},150);setTimeout(()=>o.stop(),400);}catch(e){}}
+function addCoins(n){coins+=n;save();playWin();alert('ربحت '+n+' عملة');}
+function openScreen(id){document.getElementById(id).classList.add('active');}
+function closeScreen(){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));}
+function tryOpen(n,p,s){if(owned.includes(n)){openScreen(s);return;}if(coins>=p){if(confirm('تشتريها بـ '+p+'؟')){coins-=p;owned.push(n);save();openScreen(s);}}else alert('معك '+coins+' بس! بدك '+p);}
+function startGamzaReal(){gamzaPlayers=[];for(let i=1;i<=4;i++){let v=document.getElementById('p'+i).value;if(!v)v='لاعب '+i;gamzaPlayers.push(v);}document.getElementById('gamzaCatShow').innerText=document.getElementById('gamzaCat').value;gamzaKiller=Math.floor(Math.random()*4);document.getElementById('gamzaPlay').style.display='block';showGamzaTurn();}
+function showGamzaTurn(){let h='';gamzaPlayers.forEach((n,i)=>{let r=(i==gamzaKiller)?'انت القاتل! غمز!':'انت بريء!';h+='<button class="player-btn" onclick="alert(\''+n+' : '+r+'\')">'+n+'</button>';});h+='<br><button class="big-btn" onclick="gamzaVote()">صوتو مين القاتل!</button>';document.getElementById('gamzaCards').innerHTML=h;}
+function gamzaVote(){let h='';gamzaPlayers.forEach((n,i)=>{h+='<button class="player-btn" onclick="checkGamzaKiller('+i+')">'+n+'</button>';});document.getElementById('gamzaCards').innerHTML=h;}
+function checkGamzaKiller(i){if(i==gamzaKiller){document.getElementById('gamzaMsg').innerText='صح! '+gamzaPlayers[i]+' هو القاتل!';addCoins(30);}else document.getElementById('gamzaMsg').innerText='غلط! القاتل هو '+gamzaPlayers[gamzaKiller];document.getElementById('gamzaCards').innerHTML+='<br><button class="big-btn" onclick="startGamzaReal()">جولة جديدة</button>';}
+function startMuhtal(){muhtalKiller=Math.floor(Math.random()*4);let h='';for(let i=1;i<=4;i++){h+='<button class="player-btn" onclick="guessMuhtal('+i+')">لاعب '+i+'</button>';}document.getElementById('muhtalPlayers').innerHTML=h;}
+function guessMuhtal(n){if(n==muhtalKiller+1){document.getElementById('muhtalMsg').innerText='صح!';addCoins(30);startMuhtal();}else document.getElementById('muhtalMsg').innerText='غلط!';}
+function startBomb(){document.getElementById('bombText').innerText='مرر بسرعة!';let t=Math.floor(Math.random()*15)+10,c=0;clearInterval(bombT);bombT=setInterval(()=>{c++;if(c>=t){clearInterval(bombT);document.getElementById('bombText').innerText='بوووم!';setTimeout(()=>showAsk('continue'),500);}},1000);}
+function tahadiClick(){tahadiN++;document.getElementById('tahadiCount').innerText

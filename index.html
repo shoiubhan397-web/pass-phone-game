@@ -2,106 +2,159 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>العبها خويك</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>الهروب من البيت المهجور - نسخة 2</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#7C4DFF;min-height:100vh}
-.top{padding:15px;display:flex;justify-content:space-between;align-items:center;color:white}
-.coins{background:#FFD93D;color:#000;padding:8px 14px;border-radius:20px;font-weight:bold}
-.grid{padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.card{padding:15px;border-radius:25px;text-align:center;color:white}
-.card img{width:100%;height:120px;object-fit:cover;border-radius:15px}
-.card h3{margin:10px 0 5px}
-.price{background:#000;color:#FFD93D;padding:6px 12px;border-radius:10px;display:inline-block;margin-top:8px;font-weight:bold}
-.screen{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#7C4DFF;z-index:10;padding:20px;text-align:center;color:white;overflow:auto}
-.screen.active{display:block}
-.back{background:white;border:none;padding:10px 20px;border-radius:20px;font-weight:bold}
-.big-btn{background:#FFD93D;border:none;padding:16px;width:100%;border-radius:15px;font-size:20px;font-weight:bold;margin-top:15px}
-.player-btn{background:white;border:none;padding:14px;margin:5px;border-radius:15px;font-weight:bold;width:45%}
-input,select{padding:12px;width:90%;border-radius:12px;border:none;margin:5px;font-size:16px}
-.wheel{width:220px;height:220px;border-radius:50%;background:conic-gradient(#FF6B6B 0 25%, #FFD93D 0 50%, #2ED573 0 75%, #FF9F43 0 100%);margin:20px auto;display:flex;align-items:center;justify-content:center;border:8px solid white;transition:transform 3s}
-.wheel span{background:white;padding:15px;border-radius:50%;font-size:30px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;font-family:Arial;overflow:hidden}
+#game{width:100vw;height:100vh;position:relative;overflow:hidden;background:#111}
+@media (orientation:portrait){#rotateMsg{display:flex!important}}
+#rotateMsg{position:fixed;inset:0;background:#000;z-index:999;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:20px;line-height:1.8}
+#roomView{position:absolute;inset:0;background-size:cover;background-position:center;transition:0.25s}
+#vignette{position:absolute;inset:0;background:radial-gradient(circle, transparent 45%, rgba(0,0,0,0.95) 100%);pointer-events:none;z-index:2}
+#top{position:absolute;top:0;left:0;right:0;padding:8px 12px;display:flex;justify-content:space-between;z-index:10;font-size:13px}
+.badge{background:rgba(0,0,0,0.75);border:1px solid #444;padding:5px 10px;border-radius:20px}
+#roomName{position:absolute;top:40px;left:50%;transform:translateX(-50%);font-size:20px;font-weight:bold;text-shadow:0 2px 8px #000;z-index:10;background:rgba(0,0,0,0.6);padding:5px 15px;border-radius:20px}
+#hint{position:absolute;top:75px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.85);padding:8px 14px;border-radius:12px;font-size:13px;text-align:center;z-index:10;width:70%;border:1px solid #333}
+#papers{position:absolute;top:110px;right:10px;display:flex;flex-direction:column;gap:5px;z-index:10}
+.paperBtn{background:#d9c89a;color:#222;padding:5px 8px;border-radius:6px;font-size:11px;border:none;transform:rotate(-2deg)}
+.hotspot{position:absolute;width:64px;height:64px;border-radius:50%;border:2px dashed rgba(255,255,0,0.7);background:rgba(255,255,0,0.12);display:flex;align-items:center;justify-content:center;font-size:28px;z-index:5;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+/* عجلة امام وخلف */
+#joystick{position:absolute;bottom:18px;left:18px;width:130px;height:130px;background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.35);border-radius:50%;z-index:20;touch-action:none}
+#stick{position:absolute;width:55px;height:55px;background:#fff;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 4px 15px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;color:#000;font-size:20px}
+#joyLabel{position:absolute;bottom:155px;left:18px;font-size:11px;color:#ccc;text-align:center;width:130px}
+#lookArea{position:absolute;bottom:18px;right:18px;display:flex;gap:8px;z-index:20}
+.lookBtn{width:60px;height:60px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.4);border-radius:50%;font-size:24px;display:flex;align-items:center;justify-content:center}
+#invBar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:15}
+.inv{background:#222;border:1px solid #666;padding:6px 8px;border-radius:10px;font-size:11px}
+#friendBtn{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:11}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,0.92);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+#modalBox{background:#1c1c1c;border:1px solid #444;border-radius:16px;padding:20px;width:100%;max-width:420px;text-align:center;max-height:85vh;overflow:auto}
+#modalBox h2{margin-bottom:8px}
+#modalBox p{color:#ccc;line-height:1.7;font-size:14px;margin-bottom:12px}
+.btn{background:#c0392b;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;width:100%;margin-top:8px}
+.btn2{background:#222;color:#fff;border:1px solid #555;padding:12px;border-radius:10px;width:100%;margin-top:8px}
+input{width:100%;padding:11px;border-radius:10px;border:1px solid #555;background:#000;color:#fff;text-align:center;font-size:18px;margin:8px 0}
+.paper{background:#e8dcc0;color:#222;padding:14px;border-radius:4px;transform:rotate(-1deg);text-align:right;line-height:1.7;font-size:14px;margin:10px 0;border:1px dashed #999}
 </style>
 </head>
 <body>
+<div id="rotateMsg">📱<br>لف تلفونك بالعرض<br>اللعبة بتشتغل بالعرض بس<br>عشان تشوف البيت كامل</div>
 
-<div class="top"><h2>العبها خويك</h2><div class="coins">🪙 <span id="coinText">0</span></div></div>
-<div style="text-align:center;margin:10px;">
-<button onclick="openScreen('wheelScreen')" style="background:#FFD93D;border:none;padding:12px 25px;border-radius:20px;font-weight:bold;">🎡 عجلة الحظ</button>
-<button onclick="openIdea()" style="background:#FFD93D;border:none;padding:12px;border-radius:20px;font-weight:bold;">💡 عطني فكرة</button>
+<div id="game">
+<div id="roomView"></div><div id="vignette"></div>
+<div id="top"><div class="badge">🔦 <span id="battery">100%</span></div><div class="badge">⏱️ <span id="timer">00:00</span></div><div class="badge">📄 أوراق: <span id="paperCount">0/5</span></div><div class="badge">🎒 <span id="invCount">0</span></div></div>
+<div id="roomName">غرفة المعيشة</div>
+<div id="hint">اسحب يمين وشمال لتشوف الغرفة، والعجلة تحت على اليسار للحركة أمام وخلف</div>
+<div id="papers"></div>
+<button id="friendBtn" class="badge" onclick="openFriends()" style="padding:8px 14px;cursor:pointer">👥 العب مع صحابك - شبكة</button>
+
+<div id="joystick"><div id="stick">🕹️</div></div>
+<div id="joyLabel">اسحب فوق = أمام<br>تحت = خلف<br>يمين / شمال = لف</div>
+<div id="lookArea"><div class="lookBtn" onclick="lookDir=-1;render()">◀</div><div class="lookBtn" onclick="lookDir=0;render()">◎</div><div class="lookBtn" onclick="lookDir=1;render()">▶</div></div>
+<div id="invBar"></div>
 </div>
 
-<!-- المكعبات مع الصور -->
-<div class="grid">
-<div class="card" style="background:#FF9F43" onclick="openScreen('gamzaScreen')"><img src="gamza.jpg"><h3>الغمزة</h3><p>اكشف القاتل +30 عملة</p><div style="background:#fff;color:#000;padding:5px;border-radius:10px;margin-top:5px;font-weight:bold;">مجانية</div></div>
-<div class="card" style="background:#FF6B6B" onclick="openScreen('bombScreen')"><img src="bomb.jpg"><h3>القنبلة</h3><p>مرر قبل ما تنفجر!</p><div style="background:#fff;color:#000;padding:5px;border-radius:10px;margin-top:5px;font-weight:bold;">مجانية</div></div>
-<div class="card" style="background:#2ED573" onclick="tryOpen('muhtal',100,'muhtalScreen')"><img src="muhtal.jpg"><h3>المحتال</h3><p>مين الخاين؟</p><span class="price" id="muhtalPrice">100 عملة</span></div>
-<div class="card" style="background:#FF4757" onclick="tryOpen('tahadi',200,'tahadiScreen')"><img src="cover.jpg"><h3>التحدي</h3><p>تحدي السرعة</p><span class="price" id="tahadiPrice">200 عملة</span></div>
-<div class="card" style="background:#1E90FF;grid-column:span 2;" onclick="tryOpen('asila',1000,'asilaScreen')"><img src="cover.jpg" style="height:130px;"><h3>الملك 👑</h3><p>أقوى لعبة</p><span class="price" id="asilaPrice">1000 عملة</span></div>
-</div>
-
-<!-- الغمزة -->
-<div id="gamzaScreen" class="screen">
-<button class="back" onclick="closeScreen()">رجوع</button><h1>الغمزة</h1>
-<input id="p1" placeholder="اسم اللاعب 1"><input id="p2" placeholder="اسم اللاعب 2"><input id="p3" placeholder="اسم اللاعب 3"><input id="p4" placeholder="اسم اللاعب 4">
-<select id="gamzaCat"><option>حيوانات</option><option>أكل</option><option>مشاهير</option><option>بلاد</option><option>أفلام</option><option>أشياء بالبيت</option></select>
-<button class="big-btn" onclick="startGamzaReal()">بلش!</button>
-<div id="gamzaPlay" style="display:none;"><h2 id="gamzaTurn"></h2><p>الصنف: <b id="gamzaCatShow"></b></p><div id="gamzaCards"></div><p id="gamzaMsg"></p></div>
-</div>
-
-<!-- القنبلة -->
-<div id="bombScreen" class="screen">
-<button class="back" onclick="closeScreen()">رجوع</button><h1>القنبلة</h1>
-<img src="bomb.jpg" style="width:180px;height:180px;object-fit:cover;border-radius:20px;margin:20px;">
-<h2 id="bombText">اكبس بلش</h2><button class="big-btn" onclick="startBomb()">بلش!</button>
-</div>
-
-<!-- المحتال -->
-<div id="muhtalScreen" class="screen">
-<button class="back" onclick="closeScreen()">رجوع</button><h1>المحتال</h1>
-<img src="muhtal.jpg" style="width:180px;height:120px;object-fit:cover;border-radius:20px;">
-<div id="muhtalPlayers"></div><p id="muhtalMsg"></p><button class="big-btn" onclick="startMuhtal()">جولة جديدة</button>
-</div>
-
-<!-- التحدي -->
-<div id="tahadiScreen" class="screen">
-<button class="back" onclick="closeScreen()">رجوع</button><h1>التحدي</h1><h1 id="tahadiCount">0 / 20</h1><button class="big-btn" onclick="tahadiClick()">اكبسسس!</button>
-</div>
-
-<!-- الملك -->
-<div id="asilaScreen" class="screen">
-<button class="back" onclick="closeScreen()">رجوع</button><h1>الملك</h1><button class="big-btn" onclick="kingChallenge()">اعطيني تحدي</button><h2 id="kingText"></h2>
-</div>
-
-<!-- عجلة الحظ -->
-<div id="wheelScreen" class="screen">
-<button class="back" onclick="closeScreen()">رجوع</button><h1>عجلة الحظ</h1><div class="wheel" id="wheel"><span>🎁</span></div><h2 id="wheelMsg">يلا دور!</h2><button class="big-btn" onclick="spinWheel()">دوّر!</button>
-</div>
-
-<!-- نعم / لا -->
-<div id="askBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:999;justify-content:center;align-items:center;">
-<div style="background:white;padding:25px;border-radius:20px;width:85%;text-align:center;">
-<h2 id="askTitle" style="color:#000;">بدك تكمل؟</h2>
-<button onclick="askYes()" style="background:#2ED573;color:white;border:none;padding:15px;width:100%;border-radius:12px;font-weight:bold;">نعم</button>
-<button onclick="askNo()" style="background:#FF6B6B;color:white;border:none;padding:15px;width:100%;border-radius:12px;font-weight:bold;margin-top:10px;">لا</button>
-</div></div>
+<div id="modal"><div id="modalBox"></div></div>
 
 <script>
-let coins=parseInt(localStorage.getItem('coins')||'0');
-let owned=JSON.parse(localStorage.getItem('owned')||'["gamza","bomb"]');
-let gamzaPlayers=[],gamzaKiller=0,muhtalKiller=0,tahadiN=0,askMode='',spinning=false,bombT;
-function save(){localStorage.setItem('coins',coins);localStorage.setItem('owned',JSON.stringify(owned));document.getElementById('coinText').innerText=coins;if(owned.includes('muhtal'))document.getElementById('muhtalPrice').innerText='مفتوحة';if(owned.includes('tahadi'))document.getElementById('tahadiPrice').innerText='مفتوحة';if(owned.includes('asila'))document.getElementById('asilaPrice').innerText='مفتوحة';}
-function playWin(){try{let c=new (window.AudioContext||window.webkitAudioContext)();let o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.frequency.value=1200;},150);setTimeout(()=>o.stop(),400);}catch(e){}}
-function addCoins(n){coins+=n;save();playWin();alert('ربحت '+n+' عملة');}
-function openScreen(id){document.getElementById(id).classList.add('active');}
-function closeScreen(){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));}
-function tryOpen(n,p,s){if(owned.includes(n)){openScreen(s);return;}if(coins>=p){if(confirm('تشتريها بـ '+p+'؟')){coins-=p;owned.push(n);save();openScreen(s);}}else alert('معك '+coins+' بس! بدك '+p);}
-function startGamzaReal(){gamzaPlayers=[];for(let i=1;i<=4;i++){let v=document.getElementById('p'+i).value;if(!v)v='لاعب '+i;gamzaPlayers.push(v);}document.getElementById('gamzaCatShow').innerText=document.getElementById('gamzaCat').value;gamzaKiller=Math.floor(Math.random()*4);document.getElementById('gamzaPlay').style.display='block';showGamzaTurn();}
-function showGamzaTurn(){let h='';gamzaPlayers.forEach((n,i)=>{let r=(i==gamzaKiller)?'انت القاتل! غمز!':'انت بريء!';h+='<button class="player-btn" onclick="alert(\''+n+' : '+r+'\')">'+n+'</button>';});h+='<br><button class="big-btn" onclick="gamzaVote()">صوتو مين القاتل!</button>';document.getElementById('gamzaCards').innerHTML=h;}
-function gamzaVote(){let h='';gamzaPlayers.forEach((n,i)=>{h+='<button class="player-btn" onclick="checkGamzaKiller('+i+')">'+n+'</button>';});document.getElementById('gamzaCards').innerHTML=h;}
-function checkGamzaKiller(i){if(i==gamzaKiller){document.getElementById('gamzaMsg').innerText='صح! '+gamzaPlayers[i]+' هو القاتل!';addCoins(30);}else document.getElementById('gamzaMsg').innerText='غلط! القاتل هو '+gamzaPlayers[gamzaKiller];document.getElementById('gamzaCards').innerHTML+='<br><button class="big-btn" onclick="startGamzaReal()">جولة جديدة</button>';}
-function startMuhtal(){muhtalKiller=Math.floor(Math.random()*4);let h='';for(let i=1;i<=4;i++){h+='<button class="player-btn" onclick="guessMuhtal('+i+')">لاعب '+i+'</button>';}document.getElementById('muhtalPlayers').innerHTML=h;}
-function guessMuhtal(n){if(n==muhtalKiller+1){document.getElementById('muhtalMsg').innerText='صح!';addCoins(30);startMuhtal();}else document.getElementById('muhtalMsg').innerText='غلط!';}
-function startBomb(){document.getElementById('bombText').innerText='مرر بسرعة!';let t=Math.floor(Math.random()*15)+10,c=0;clearInterval(bombT);bombT=setInterval(()=>{c++;if(c>=t){clearInterval(bombT);document.getElementById('bombText').innerText='بوووم!';setTimeout(()=>showAsk('continue'),500);}},1000);}
-function tahadiClick(){tahadiN++;document.getElementById('tahadiCount').innerText
+let currentRoom=0, lookDir=0, inventory=[], papers=[], battery=100, seconds=0;
+let hasBoxKey=false, hasDoorKey=false, hasBasementKey=false, mirrorSolved=false, paperPuzzleSolved=false;
+let rooms=[
+ {name:"غرفة المعيشة", bg:"linear-gradient(120deg,#2a1a0a,#000 60%,#1a0a0a)", spots:[{x:"15%",y:"48%",icon:"🛋️",id:"sofa"},{x:"60%",y:"42%",icon:"📦",id:"box"},{x:"82%",y:"60%",icon:"🖼️",id:"paint"}]},
+ {name:"المطبخ", bg:"linear-gradient(120deg,#16281a,#000 60%,#0a0a0a)", spots:[{x:"18%",y:"48%",icon:"🍳",id:"stove"},{x:"55%",y:"45%",icon:"🧊",id:"fridge"},{x:"82%",y:"58%",icon:"🔪",id:"drawer"}]},
+ {name:"غرفة النوم", bg:"linear-gradient(120deg,#1a1a2a,#000 60%,#0a0a0a)", spots:[{x:"20%",y:"50%",icon:"🛏️",id:"bed"},{x:"60%",y:"42%",icon:"🪞",id:"mirror"},{x:"84%",y:"55%",icon:"🗄️",id:"closet"}]},
+ {name:"الحمام - كامل", bg:"linear-gradient(120deg,#0a2a2a,#000 60%,#0a0a0a)", spots:[{x:"15%",y:"50%",icon:"🚽",id:"toilet"},{x:"45%",y:"42%",icon:"🪞",id:"bathMirror"},{x:"75%",y:"48%",icon:"🚿",id:"shower"},{x:"88%",y:"65%",icon:"🧻",id:"cabinet"}]},
+ {name:"القبو - تحت الأرض", bg:"linear-gradient(120deg,#000,#1a0000)", spots:[{x:"30%",y:"50%",icon:"🗃️",id:"oldBox"},{x:"65%",y:"45%",icon:"📜",id:"tornPaper"},{x:"85%",y:"60%",icon:"🔒",id:"basementDoor"}]},
+ {name:"الممر - باب الخروج", bg:"linear-gradient(120deg,#2a0000,#000)", spots:[{x:"50%",y:"48%",icon:"🚪",id:"door"},{x:"20%",y:"60%",icon:"🖼️",id:"finalPaper"}]},
+];
+function render(){
+ let r=rooms[currentRoom];
+ document.getElementById('roomName').innerText=r.name;
+ let view=document.getElementById('roomView'); view.style.background=r.bg; view.innerHTML='';
+ let shift=lookDir*-35;
+ r.spots.forEach(s=>{ let d=document.createElement('div'); d.className='hotspot'; d.style.left=`calc(${s.x} + ${shift}px)`; d.style.top=s.y; d.innerText=s.icon; d.onclick=()=>interact(s.id); view.appendChild(d); });
+ document.getElementById('invCount').innerText=inventory.length;
+ document.getElementById('paperCount').innerText=papers.length+"/5";
+ document.getElementById('invBar').innerHTML=inventory.map(i=>`<div class="inv">${i}</div>`).join('');
+ document.getElementById('papers').innerHTML=papers.map((p,i)=>`<button class="paperBtn" onclick="showPaper(${i})">📄 ورقة ${i+1}</button>`).join('');
+}
+function showHint(t){ document.getElementById('hint').innerText=t; }
+function openModal(h){ document.getElementById('modalBox').innerHTML=h; document.getElementById('modal').style.display='flex'; }
+function closeModal(){ document.getElementById('modal').style.display='none'; }
+function addItem(n){ if(!inventory.includes(n)) inventory.push(n); render(); }
+function addPaper(title,text){ if(!papers.find(p=>p.title==title)){ papers.push({title,text}); showHint("لقيت ورقة مشققة! "+title); render(); } }
+function showPaper(i){ let p=papers[i]; openModal(`<h2>📄 ${p.title}</h2><div class="paper">${p.text}</div><button class="btn" onclick="closeModal()">رجعها</button>`); }
+
+function interact(id){
+ battery=Math.max(0,battery-1); document.getElementById('battery').innerText=battery+'%';
+ if(id=='sofa') openModal(`<h2>🛋️ كنبة</h2><div class="paper">ورقة مشققة 1/5<br><b>“اليوم الأول... البيت مش طبيعي، الابواب بتتسكر لحالها”</b><br>في رقم صغير: 4</div><button class="btn" onclick="addPaper('اليوم الأول','اليوم الأول... البيت مش طبيعي، الابواب بتتسكر لحالها. الرقم الأول هو 4');closeModal()">خد الورقة</button>`);
+ if(id=='paint') openModal(`<h2>🖼️ لوحة</h2><p>خلف اللوحة رقم محفور: <b>7</b><br>هاد الرقم التاني للصندوق</p><button class="btn" onclick="addPaper('خلف اللوحة','الرقم التاني هو 7 - احفظو للصندوق');closeModal()">حفظ</button>`);
+ if(id=='box'){
+   if(!hasBoxKey) openModal(`<h2>📦 صندوق حديد</h2><p>مقفول! بدو مفتاح صغير + كود 3 ارقام<br>المفتاح في الحمام جوا الدوش، والكود متوزع على الاوراق المشققة</p><button class="btn" onclick="closeModal()">بدور</button>`);
+   else if(!hasDoorKey) openModal(`<h2>📦 الصندوق</h2><p>دخل الكود من الاوراق (3 ارقام):</p><input id="code" placeholder="___"><p style="font-size:12px">تلميح: ورقة الكنبة + اللوحة + مراية الحمام</p><button class="btn" onclick="checkCode()">افتح</button>`);
+   else openModal(`<h2>📦 فاضي</h2><p>اخدت منو مفتاح الباب</p><button class="btn" onclick="closeModal()">تمام</button>`);
+ }
+ if(id=='stove') openModal(`<h2>🍳 فرن</h2><div class="paper">ورقة مشققة 2/5<br>“خبّيت المفتاح التاني في القبو، ورا الصندوق القديم”</div><button class="btn" onclick="addPaper('مفتاح القبو','خبيت المفتاح التاني في القبو، ورا الصندوق القديم');closeModal()">خد الورقة</button>`);
+ if(id=='fridge') openModal(`<h2>🧊 ثلاجة</h2><p>في مغناطيس عليه حرف: <b>“لا تفتح القبو بالليل”</b></p><button class="btn" onclick="closeModal()">تمام</button>`);
+ if(id=='drawer') openModal(`<h2>🔪 درج</h2><p>لقيت سكين ومفك!</p><button class="btn" onclick="addItem('🔪 سكين');addItem('🪛 مفك');closeModal()">خدهم</button>`);
+ if(id=='bed') openModal(`<h2>🛏️ تخت</h2><p>تحت المخدة ورقة مشققة...</p><button class="btn" onclick="addPaper('تحت التخت','تحت التخت: الباب بيفتح بس اذا جمعت 5 اوراق وفهمت القصة');closeModal()">خدها</button>`);
+ if(id=='mirror'){
+   if(!mirrorSolved) openModal(`<h2>🪞 مراية غرفة النوم</h2><p>عليها ورق ملزوق، بدك سكين تقشرو</p>${inventory.includes('🔪 سكين')?'<button class="btn" onclick="mirrorSolved=true;closeModal();showHint(\'المراية انكشفت! مكتوب: المفتاح في الدوش\')">اقشر بالسكين</button>':''}<button class="btn2" onclick="closeModal()">بعدين</button>`);
+   else openModal(`<h2>🪞 المراية</h2><p>مكتوب: <b>المفتاح الصغير في الحمام، جوا الدوش</b></p><button class="btn" onclick="closeModal()">روح الحمام</button>`);
+ }
+ if(id=='closet') openModal(`<h2>🗄️ خزانة</h2><p>جاكيت قديم، في جيبتو ورقة مشققة 3/5</p><button class="btn" onclick="addPaper('رسالة صاحب البيت','رسالة صاحب البيت: انا حبست حالي هون، اللي بيقرأ هاد، لا يصدق الباب، صدق الصندوق');closeModal()">خد الورقة</button>`);
+ if(id=='toilet') openModal(`<h2>🚽 حمام</h2><p>في اشي جوا السيفون؟ جرب المفك!</p>${inventory.includes('🪛 مفك')?'<button class="btn" onclick="addPaper(\'جوا السيفون\',\'جوا السيفون: الرقم التالت هو 2\');closeModal()">افتح بالمفك</button>':''}<button class="btn2" onclick="closeModal()">بعدين</button>`);
+ if(id=='bathMirror') openModal(`<h2>🪞 مراية الحمام</h2><p>بالبخار مكتوب: <b>2</b> - هاد الرقم التالت!</p><button class="btn" onclick="closeModal()">تمام</button>`);
+ if(id=='shower'){
+   if(!hasBoxKey) openModal(`<h2>🚿 دوش</h2><p>لقيت المفتاح الصغير تبع الصندوق جوا الدوش!</p><button class="btn" onclick="hasBoxKey=true;addItem('🔑 مفتاح صندوق');closeModal()">خد المفتاح</button>`);
+   else openModal(`<h2>🚿 دوش</h2><p>خلص اخدتو</p><button class="btn" onclick="closeModal()">تمام</button>`);
+ }
+ if(id=='cabinet') openModal(`<h2>🧻 خزانة الحمام</h2><p>فيها ورقة مشققة 4/5 + مفتاح القبو!</p><button class="btn" onclick="addPaper('ورقة الحمام','ورقة الحمام: القبو فيه الباب الحقيقي، مش الممر');hasBasementKey=true;addItem('🔑 مفتاح قبو');closeModal()">خدهم</button>`);
+ if(id=='oldBox') openModal(`<h2>🗃️ صندوق قديم في القبو</h2><p>ورا الصندوق في ورقة مشققة 5/5</p><button class="btn" onclick="addPaper('الورقة الأخيرة','الورقة الأخيرة: الكود هو 4-7-2 ، والباب الحقيقي في القبو، مو في الممر');closeModal()">خدها</button>`);
+ if(id=='tornPaper') openModal(`<h2>📜 ورق مشقق على الأرض</h2><p>اذا جمعت 5 اوراق، بتفهم القصة كاملة وبيفتح الباب الحقيقي</p><button class="btn" onclick="closeModal()">تمام</button>`);
+ if(id=='basementDoor'){
+   if(papers.length<5) openModal(`<h2>🔒 باب القبو الحقيقي</h2><p>لازم تجمع 5 اوراق مشققة عشان تفهم كيف تفتحو<br>معك هسا: ${papers.length}/5</p><button class="btn" onclick="closeModal()">كمل تجميع</button>`);
+   else if(!hasDoorKey) openModal(`<h2>🔒 باب القبو</h2><p>جمعت كل الاوراق! بس لسا بدك مفتاح الصندوق اللي في غرفة المعيشة</p><button class="btn" onclick="closeModal()">روح للصندوق</button>`);
+   else openModal(`<h2>🎉 هربت من البيت!</h2><p>فتحت الباب الحقيقي في القبو!<br>جمعت ${papers.length} اوراق، وقتك: ${document.getElementById('timer').innerText}<br>انت هربت صح!</p><button class="btn" onclick="location.reload()">العب مرة تانية</button>`);
+ }
+ if(id=='door') openModal(`<h2>🚪 باب الممر</h2><p>هاد باب وهمي! صاحب البيت كتب: “لا تثق بالباب”<br>الباب الحقيقي في القبو!</p><button class="btn" onclick="closeModal()">روح القبو</button>`);
+ if(id=='finalPaper') openModal(`<h2>📄 ورقة على الحيط</h2><p><b>“اللي بيوصل هون، هو قريب يهرب، بس الباب هون كذبة”</b></p><button class="btn" onclick="closeModal()">تمام</button>`);
+}
+function checkCode(){
+ let v=document.getElementById('code').value;
+ if(v=='472'){ hasDoorKey=true; addItem('🔑 مفتاح الباب الحقيقي'); closeModal(); showHint("صح! الكود 472! خدت مفتاح الباب الحقيقي في القبو!"); }
+ else alert("غلط! راجع الاوراق المشققة: 4 من الكنبة، 7 من اللوحة، 2 من الحمام");
+}
+function openFriends(){
+ openModal(`<h2>👥 العب مع صحابك - شبكة</h2><p><b>كيف تلعب مع صاحبك؟</b><br>1. واحد بيعمل غرفة وبيعطي الكود لصاحبو<br>2. التاني بيدخل الكود<br>3. بتلعبو بنفس البيت، وبتشوفو بعض كشخصيات محترمة<br>4. واحد بيدور على الاوراق، والتاني بيحل الألغاز<br>5. اذا واحد لقى مفتاح، التاني بيشوفو</p><p><b>كود غرفتك:</b></p><input id="roomCode" value="HB-${Math.floor(1000+Math.random()*9000)}" readonly><button class="btn" onclick="alert('انسخ الكود وابعتو لصاحبك على واتساب!');closeModal()">انسخ الكود وابعتو لصاحبك</button><button class="btn2" onclick="closeModal()">بعدين</button>`);
+}
+// عجلة امام وخلف
+let joy=document.getElementById('joystick'), stick=document.getElementById('stick'), dragging=false;
+function moveStick(e){
+ let r=joy.getBoundingClientRect(); let x=(e.touches?e.touches[0].clientX:e.clientX)-r.left-r.width/2; let y=(e.touches?e.touches[0].clientY:e.clientY)-r.top-r.height/2;
+ let dist=Math.sqrt(x*x+y*y); let max=35; if(dist>max){ x=x/dist*max; y=y/dist*max; }
+ stick.style.transform=`translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+ if(Math.abs(y)>20){
+   if(y<-20){ // امام
+     currentRoom=Math.min(rooms.length-1, currentRoom+1); showHint("مشيت لقدام: "+rooms[currentRoom].name);
+   } else if(y>20){ // خلف
+     currentRoom=Math.max(0, currentRoom-1); showHint("رجعت لورا: "+rooms[currentRoom].name);
+   }
+   render();
+ }
+ if(Math.abs(x)>20){ lookDir=x>0?1:-1; render(); }
+}
+joy.addEventListener('touchstart',e=>{dragging=true; moveStick(e)});
+joy.addEventListener('touchmove',e=>{if(dragging) moveStick(e)});
+joy.addEventListener('touchend',()=>{dragging=false; stick.style.transform='translate(-50%,-50%)'});
+// سحب يمين شمال للنظر
+let startX=0; let game=document.getElementById('game');
+game.addEventListener('touchstart',e=>{ if(e.target.closest('#joystick')) return; startX=e.touches[0].clientX; });
+game.addEventListener('touchend',e=>{ if(e.target.closest('#joystick')) return; let dx=e.changedTouches[0].clientX-startX; if(dx>40) lookDir=Math.max(-1,lookDir-1); if(dx<-40) lookDir=Math.min(1,lookDir+1); render(); });
+setInterval(()=>{seconds++; let m=String(Math.floor(seconds/60)).padStart(2,'0'); let s=String(seconds%60).padStart(2,'0'); document.getElementById('timer').innerText=m+":"+s;},1000);
+render();
+</script>
+</body>
+</html>
